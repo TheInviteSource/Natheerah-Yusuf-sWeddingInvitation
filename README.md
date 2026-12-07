@@ -18,7 +18,7 @@ Set these in the Netlify project’s **Keys and secrets** page, with secret valu
 - `SESSION_SIGNING_SECRET`: a random secret at least 32 characters long.
 - `HOST_DASHBOARD_PASSWORD`: the organiser password, at least 12 characters long.
 
-After changing environment variables, create a new production deploy for the updated values to take effect.
+After changing environment variables, create a new production deploy for the updated values to take effect. With Git-based deploys, pushing a commit to the production branch starts that deploy.
 
 Optional settings:
 
