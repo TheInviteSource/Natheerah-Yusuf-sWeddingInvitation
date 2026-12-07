@@ -240,7 +240,9 @@ body{background-size:100vw auto!important;background-position:center top!importa
 /* Keep the Arabic calligraphy and couple's names comfortably within the mobile card. */
 @media(max-width:620px){
   .arabic-bismillah{font-size:clamp(17px,4.4vw,20px);line-height:1.45}
-  .family-pair{width:100%;gap:5px}
+  .family-pair{width:calc(100% - 20px);gap:5px}
+  .family-person{padding-inline:2px}
+  .family-parents{font-size:clamp(10px,2.9vw,11px);line-height:1.25;text-wrap:balance}
   .family-name{font-size:clamp(16px,4.5vw,21px);line-height:1.12;text-wrap:balance}
 }
 /* Raise the return control clear of the footer's bottom lace trim. */
