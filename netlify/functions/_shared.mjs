@@ -194,7 +194,13 @@ export async function handle(event, action) {
   if (event.httpMethod === "OPTIONS") return { statusCode: 204, headers: { "Cache-Control": "no-store" }, body: "" };
   try { return await actions[action](event); }
   catch (error) {
-    console.error("Invitation API request failed", { action, status: error.status || 500, code: error.code || "internal" });
+    console.error("Invitation API request failed", {
+      action,
+      status: error.status || 500,
+      code: error.code || "internal",
+      errorName: error.name || "Error",
+      errorMessage: error.status ? undefined : String(error.message || "Unknown server error").slice(0, 300),
+    });
     return result(error.status || 500, { code: error.code || "internal", message: error.status ? error.message : "The RSVP service is temporarily unavailable." });
   }
 }
