@@ -1,4 +1,4 @@
-import { RSVP_API_BASE } from "./cloudflare-config.js";
+import { RSVP_API_BASE } from "./netlify-config.js";
 
 const apiUrl = new URL(RSVP_API_BASE, window.location.href);
 const localHttpAllowed = apiUrl.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(apiUrl.hostname);

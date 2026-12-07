@@ -1,0 +1,57 @@
+[build]
+  publish = "wwwroot"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/settings"
+  to = "/.netlify/functions/api-settings"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/guest/verify"
+  to = "/.netlify/functions/api-guest-verify"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/guest/state"
+  to = "/.netlify/functions/api-guest-state"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/guest/rsvp"
+  to = "/.netlify/functions/api-guest-rsvp"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/guest/venue"
+  to = "/.netlify/functions/api-guest-venue"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/host/login"
+  to = "/.netlify/functions/api-host-login"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/host/responses"
+  to = "/.netlify/functions/api-host-responses"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

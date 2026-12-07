@@ -9,3 +9,6 @@ Data/reception-guests.json
 *.sqlite
 *.sqlite3
 *.log
+.env
+.env.*
+!.env.example

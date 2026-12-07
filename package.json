@@ -1,0 +1,9 @@
+{
+  "name": "natheerah-yusuf-wedding-invitation",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/database": "latest",
+    "postgres": "^3.4.7"
+  }
+}

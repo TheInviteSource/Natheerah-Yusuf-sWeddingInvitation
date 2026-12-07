@@ -71,7 +71,7 @@
     document.querySelector('#guestNameForm')?.addEventListener('submit', event => {
       if (window.rsvpModuleReady) return;
       event.preventDefault();
-      document.querySelector('#inviteStatus').textContent = 'The RSVP controls did not load. Open the invitation from the running Visual Studio site at http://localhost:5184/ and refresh.';
+      document.querySelector('#inviteStatus').textContent = 'The RSVP service could not be reached. Please refresh the invitation or contact the hosts.';
     });
   </script>
   <script type="module" src="secure-rsvp.js?v=10"></script>
