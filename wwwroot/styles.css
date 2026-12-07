@@ -237,6 +237,7 @@ body{background-size:100vw auto!important;background-position:center top!importa
 .invite-name-hint{font:11px/1.45 var(--serif);color:var(--ink-soft);margin:-3px 2px 5px}
 .status-pill.review{background:#f5e6d0;color:#79521e}
 .venue-summary-map{margin-left:4px;color:var(--burgundy);font:500 7px var(--sans);letter-spacing:.08em;white-space:nowrap}
+.event-time{display:inline-block;font-size:.9em;font-weight:500;font-variant-numeric:lining-nums;white-space:nowrap}
 /* Keep the Arabic calligraphy and couple's names comfortably within the mobile card. */
 @media(max-width:620px){
   .arabic-bismillah{font-size:clamp(17px,4.4vw,20px);line-height:1.45}
