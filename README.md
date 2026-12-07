@@ -1,42 +1,29 @@
-# Wedding invitation · Visual Studio 2022
+# Natheerah & Yusuf’s Wedding Invitation
 
-This solution serves the existing invitation and its RSVP endpoints from one ASP.NET Core 9 site. SQL Server LocalDB stores the reception invitations and RSVP replies. The 46-household reception list is loaded from the private `Data/reception-guests.json` file into the database the first time the app starts; the file is outside `wwwroot` and is never served to guests.
+The invitation is a static site served from `wwwroot`, with RSVP and organiser endpoints provided by Netlify Functions. Netlify Database stores the private reception invitations, submitted responses, and venue reveal information.
 
-## Open and run
+**Live invitation:** https://natheerah-yusuf-sweddinginvitation.netlify.app/
 
-1. Open `WeddingInvitation.sln` (or `WeddingInvitation.slnx`) in Visual Studio 2022 Enterprise.
-2. Let Visual Studio restore the two Entity Framework packages.
-3. Open **View → Terminal** in Visual Studio and run these commands from this folder if you want to enable the private host dashboard. Choose a private password of at least 12 characters. Local development creates a temporary signing secret in memory automatically; production must provide its own signing secret. The project already has its User Secrets ID configured.
+## Netlify configuration
 
-```powershell
-dotnet user-secrets set "Rsvp:HostPassword" "replace-with-a-private-password" --project .\WeddingInvitation.csproj
-```
+- `netlify.toml` publishes `wwwroot` and maps `/api/*` routes to Netlify Functions.
+- `netlify/database/migrations/` contains the database schema. Netlify applies migrations during production deploys.
+- Keep the guest list, RSVP responses, venue links, and all secrets out of GitHub and public site files.
+- Production and deploy previews have separate visibility. Keep production public for guests and previews private.
 
-4. Press **F5**. LocalDB creates the database on first run and seeds the invited households.
-5. The site opens locally. Use the **❧ Hosts** link and the selected host name plus the private host password to view submitted replies.
+## Required function secrets
 
-The site uses the no-code name lookup previously requested. Guests type their invited household name; SQL Server supplies the authoritative party limit, and the server rejects a larger number. This avoids distributing invitation codes, although a household name alone is a weaker identity check than a private code.
+Set these in the Netlify project’s **Keys and secrets** page, with secret values enabled and the **Functions** scope:
 
-## RSVP deadline and venue
+- `SESSION_SIGNING_SECRET`: a random secret at least 32 characters long.
+- `HOST_DASHBOARD_PASSWORD`: the organiser password, at least 12 characters long.
 
-The RSVP deadline can be set as Unix milliseconds in User Secrets, in the Cape Town timezone (South Africa uses UTC+02:00):
+After changing environment variables, create a new production deploy for the updated values to take effect.
 
-```powershell
-dotnet user-secrets set "Rsvp:DeadlineAt" "<unix-milliseconds>" --project .\WeddingInvitation.csproj
-```
+Optional settings:
 
-Private venue information can be configured under `PrivateVenue` using User Secrets; it is returned only after a verified guest has saved an RSVP. For example:
+- `RSVP_DEADLINE_AT`: RSVP deadline as Unix milliseconds. The display timezone is `Africa/Johannesburg`.
+- `RSVP_ALLOW_UPDATES`: set to `false` to stop guests changing saved responses.
+- `RSVP_ALLOW_DECLINED_VENUE`: set to `true` if guests who decline should also see the venue.
 
-```powershell
-dotnet user-secrets set "PrivateVenue:reception:name" "Nico Malan" --project .\WeddingInvitation.csproj
-dotnet user-secrets set "PrivateVenue:reception:address" "<private address>" --project .\WeddingInvitation.csproj
-dotnet user-secrets set "PrivateVenue:reception:mapUrl" "<private map link>" --project .\WeddingInvitation.csproj
-```
-
-Do not put host passwords, signing secrets, private venue addresses, or a production database password in `appsettings.json` or `wwwroot`.
-
-## Database and online use
-
-The default connection is Visual Studio's SQL Server LocalDB, which is for development on this computer. For a network SQL Server, set `ConnectionStrings:RsvpDatabase` in User Secrets to its connection string and create the database/user with least privilege. **Visual Studio is the development tool, not an internet host**: guests cannot submit from their phones until this ASP.NET Core app and a reachable SQL Server are deployed to internet-accessible hosting. LocalDB must not be exposed directly to the internet.
-
-The current host screen lists responses and totals. No guestbook or public response list is exposed. Backups, hosting, TLS, and a proper production SQL Server account still need configuration before public launch.
+The invitation list and private venue details are kept in the workspace’s separate `private-import` folder and are loaded into the production database through the private import workflow. Do not copy them into `wwwroot`, this README, or a public Git branch.
