@@ -7,7 +7,10 @@ const TOKEN_LIFETIME = 3 * 60 * 60;
 let sql;
 
 function db() {
-  if (!sql) sql = postgres(getConnectionString(), { max: 1, idle_timeout: 10, connect_timeout: 10, prepare: false });
+  if (!sql) {
+    const connectionString = process.env.NETLIFY_DB_URL || getConnectionString();
+    sql = postgres(connectionString, { max: 1, idle_timeout: 10, connect_timeout: 10, prepare: false });
+  }
   return sql;
 }
 

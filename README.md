@@ -15,6 +15,7 @@ The invitation is a static site served from `wwwroot`, with RSVP and organiser e
 
 Set these in the Netlify project’s **Keys and secrets** page, with secret values enabled and the **Functions** scope:
 
+- `NETLIFY_DB_URL`: the production database’s read/write connection string.
 - `SESSION_SIGNING_SECRET`: a random secret at least 32 characters long.
 - `HOST_DASHBOARD_PASSWORD`: the organiser password, at least 12 characters long.
 
