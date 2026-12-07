@@ -237,3 +237,11 @@ body{background-size:100vw auto!important;background-position:center top!importa
 .invite-name-hint{font:11px/1.45 var(--serif);color:var(--ink-soft);margin:-3px 2px 5px}
 .status-pill.review{background:#f5e6d0;color:#79521e}
 .venue-summary-map{margin-left:4px;color:var(--burgundy);font:500 7px var(--sans);letter-spacing:.08em;white-space:nowrap}
+/* Keep the Arabic calligraphy and couple's names comfortably within the mobile card. */
+@media(max-width:620px){
+  .arabic-bismillah{font-size:clamp(17px,4.4vw,20px);line-height:1.45}
+  .family-pair{width:100%;gap:5px}
+  .family-name{font-size:clamp(16px,4.5vw,21px);line-height:1.12;text-wrap:balance}
+}
+/* Raise the return control clear of the footer's bottom lace trim. */
+.invitation-footer #reopen{position:relative;top:-11px;margin-top:12px}
