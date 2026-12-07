@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3e4329">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Private RSVP · Natheerah &amp; Yusuf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body host-rsvp-body">
+  <main class="admin-shell">
+    <header class="admin-header"><a href="index.html">← Invitation</a><span>PRIVATE RECEPTION RSVP</span></header>
+    <section class="admin-card login-card" id="hostLogin">
+      <span class="detail-icon">✳</span><p class="detail-kicker">BRIDE &amp; RSVP HOSTS</p>
+      <h1>Reception replies</h1>
+      <p>Choose your name and enter the private host password to view guests who have replied.</p>
+      <form class="name-verification-form host-login-form" id="hostLoginForm">
+        <label for="hostName">YOUR NAME</label>
+        <select id="hostName" name="hostName" required>
+          <option value="">Choose your name</option>
+          <option value="Natheerah Sait">Natheerah Sait · Bride</option>
+          <option value="Nuraan Sait">Nuraan Sait · RSVP contact</option>
+          <option value="Shifaa Obaray">Shifaa Obaray · RSVP contact</option>
+        </select>
+        <label for="hostPassword">HOST PASSWORD</label>
+        <input id="hostPassword" name="password" type="password" autocomplete="current-password" required>
+        <button class="submit-button" id="hostSignIn" type="submit">VIEW REPLIES <span>→</span></button>
+      </form>
+      <p class="form-status" id="hostLoginStatus" role="status" aria-live="polite">Only approved host names and the shared password can open the replies.</p>
+    </section>
+    <section class="organizer-panel" id="hostPanel" hidden>
+      <div class="admin-title-row">
+        <div><p class="detail-kicker">RECEPTION · 30 JANUARY 2027</p><h1>Guests who replied</h1><p id="hostAccount"></p></div>
+        <button class="text-button" id="hostSignOut" type="button">LOCK PAGE</button>
+      </div>
+      <section class="admin-card host-summary" aria-live="polite">
+        <p class="detail-kicker">RESPONSE SUMMARY</p>
+        <div class="stats-grid" id="hostStats"></div>
+      </section>
+      <section class="admin-card">
+        <div class="section-title-row"><div><p class="detail-kicker">PRIVATE GUEST LIST</p><h2>RSVP responses</h2></div></div>
+        <p class="form-status" id="hostListStatus" role="status" aria-live="polite">Loading responses…</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Household</th><th>Response</th><th>Attendees</th><th>Updated</th></tr></thead>
+          <tbody id="hostGuestRows"></tbody>
+        </table></div>
+        <p class="empty-state" id="hostEmpty" hidden>No Reception RSVPs have been submitted yet.</p>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="hosts.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+appsettings.Development.json
+Data/reception-guests.json
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.db
+*.sqlite
+*.sqlite3
+*.log
